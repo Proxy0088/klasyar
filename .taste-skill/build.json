@@ -1,0 +1,11 @@
+{
+ "page": "index.html",
+ "url": null,
+ "root": null,
+ "kind": "software",
+ "category": "پلتفرم هوشمند تدریس",
+ "primary": "ورود به کلاس",
+ "rounds": 3,
+ "start": "2026-12-01T13:58:27.539Z",
+ "by": "gate.mjs --start"
+}

@@ -1,0 +1,88 @@
+{
+ "start": "2026-12-01T13:58:27.539Z",
+ "round": 1,
+ "idle": 0,
+ "errors": 1,
+ "status": "fail",
+ "history": [
+  {
+   "at": "2026-12-01T14:23:26.184Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 1,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "index.html",
+  "url": null,
+  "root": null,
+  "kind": "software",
+  "category": "پلتفرم هوشمند تدریس",
+  "primary": "ورود به کلاس",
+  "rounds": 3,
+  "start": "2026-12-01T13:58:27.539Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "e63e60d562c14067:da39a3ee",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "e63e60d562c14067",
+ "page": "index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "container",
+    "where": "page",
+    "msg": "no .wrap",
+    "fix": "put the content in one .wrap",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "container"
+    ],
+    "wheres": [
+     "page"
+    ]
+   }
+  ],
+  "warns": [],
+  "crashed": [
+   "consistency.mjs timed out"
+  ],
+  "seconds": {
+   "consistency": 425,
+   "layout": 38
+  }
+ },
+ "open": [
+  {
+   "check": "container",
+   "where": "page",
+   "msg": "no .wrap",
+   "fix": "put the content in one .wrap",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "container"
+   ],
+   "wheres": [
+    "page"
+   ]
+  }
+ ],
+ "waived": [],
+ "warnCount": 0,
+ "at": "2026-12-01T14:23:26.186Z"
+}
