@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Menu01, SearchLg } from '@untitledui/icons';
-import liquidGL from 'liquid-gl';
 
 import SearchModal from '../components/ModalSearch';
 import Notifications from '../components/DropdownNotifications';
@@ -27,7 +26,6 @@ function Header({ mode = 'teacher', activeTab, onTabChange }) {
   const { currentTheme } = useThemeProvider();
   const [searchModalOpen, setSearchModalOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const lensRef = useRef(null);
   const navRef = useRef(null);
   const pillRef = useRef(null);
   const hasMountedPillRef = useRef(false);
@@ -70,64 +68,10 @@ function Header({ mode = 'teacher', activeTab, onTabChange }) {
     return () => window.removeEventListener('resize', onResize);
   }, [currentTab, mode]);
 
-  useEffect(() => {
-    let cancelled = false;
-    let instance = null;
-    let initTimer = null;
-
-    const initGlass = () => {
-      if (cancelled) return;
-      const el = document.querySelector('.liquidGL-navbar');
-      if (!el) return;
-
-      if (instance && typeof instance.destroy === 'function') {
-        instance.destroy();
-        instance = null;
-      }
-
-      try {
-        instance = liquidGL({
-          engine: 'auto',
-          snapshot: 'body',
-          target: '.liquidGL-navbar',
-          resolution: 2.0,
-          refraction: 0.015,
-          aberration: 0.006,
-          bevelDepth: 0.08,
-          bevelWidth: 0.14,
-          frost: 2,
-          shadow: true,
-          specular: true,
-          reveal: 'fade',
-          tilt: false,
-          tint:
-            currentTheme === 'dark'
-              ? 'rgba(15, 23, 42, 0.45)'
-              : 'rgba(255, 255, 255, 0.38)',
-        });
-        lensRef.current = instance;
-      } catch (err) {
-        console.warn('liquidGL fallback active:', err);
-      }
-    };
-
-    // Initialize liquidGL once per theme so tab switches never reload the navbar
-    initTimer = window.setTimeout(initGlass, 650);
-
-    return () => {
-      cancelled = true;
-      window.clearTimeout(initTimer);
-      if (instance && typeof instance.destroy === 'function') {
-        instance.destroy();
-      }
-      lensRef.current = null;
-    };
-  }, [currentTheme]);
-
   return (
     <header className="fixed top-3 inset-x-0 z-30 px-4 sm:px-6 lg:px-8 pointer-events-none">
       <div className="max-w-9xl mx-auto pointer-events-auto">
-        <div className="liquidGL-navbar relative rounded-2xl border border-white/40 dark:border-white/15 bg-white/75 dark:bg-gray-900/75 backdrop-blur-xl shadow-lg px-4 sm:px-5">
+        <div className="relative rounded-2xl border border-white/60 dark:border-white/15 bg-white/65 dark:bg-gray-900/65 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_12px_36px_-10px_rgba(15,23,42,0.16),inset_0_1px_0_rgba(255,255,255,0.85)] px-4 sm:px-5">
           <div className="relative z-10 pointer-events-auto flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] h-16 gap-3">
             {/* Brand + Mobile toggle */}
             <div className="flex items-center gap-3 lg:justify-self-start">
@@ -209,7 +153,7 @@ function Header({ mode = 'teacher', activeTab, onTabChange }) {
               <Notifications align="right" />
               <ThemeToggle />
               <hr className="w-px h-6 bg-gray-300/60 dark:bg-gray-700/60 border-none" />
-              <UserMenu align="right" />
+              <UserMenu align="right" mode={mode} />
             </div>
           </div>
 

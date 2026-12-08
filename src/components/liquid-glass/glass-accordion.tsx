@@ -65,6 +65,8 @@ export type GlassAccordionProps = {
   blur?: number
   /** Fine-tuning of the glass: tint colour, the rim line, frost mix, bend. Merged over the accordion's own. */
   optics?: GlassOptics
+  /** Whether to attach the WebGL glass layer (default true). Set false for pure CSS frosted light cards. */
+  glass?: boolean
 } & Omit<ComponentProps<typeof Accordion>, 'children' | 'className' | 'render'>
 
 export type GlassAccordionListProps = { children?: ReactNode; className?: string } & Omit<ComponentProps<'div'>, 'children' | 'className'>
@@ -190,7 +192,7 @@ const CONTENT =
 const CONTROL =
   'inline-flex shrink-0 scale-90 opacity-0 transition-[opacity,scale] duration-150 ease-out data-[shown]:scale-100 data-[shown]:opacity-100 data-[shown]:duration-[250ms,150ms] motion-reduce:scale-100'
 
-type Glass = { variant: GlassAccordionVariant; tint: number; blur: number; optics: GlassOptics; look: CSSProperties }
+type Glass = { variant: GlassAccordionVariant; tint: number; blur: number; optics: GlassOptics; look: CSSProperties; glass: boolean }
 /** An item the up and down buttons can step to: its `value`, and whether it can open. */
 type Entry = { value: string; disabled: boolean }
 type Steps = { open: boolean; next: (offset: -1 | 1) => Entry | undefined; step: (offset: -1 | 1) => void; close: () => void }
@@ -588,7 +590,7 @@ function bindTiles(root: HTMLElement, damping: () => number) {
 
 // ââ The parts ââ
 
-export function GlassAccordion({ children, className = '', variant = 'pills', bounce = true, tint = TINT, blur = BLUR, optics, controller: given, onKeyDown, ...options }: GlassAccordionProps) {
+export function GlassAccordion({ children, className = '', variant = 'pills', bounce = true, tint = TINT, blur = BLUR, optics, glass: enableGlass = true, controller: given, onKeyDown, ...options }: GlassAccordionProps) {
   const root = useRef<HTMLDivElement>(null)
   const damping = useRef(DAMPING.bounce)
   damping.current = bounce ? DAMPING.bounce : DAMPING.flat
@@ -606,6 +608,7 @@ export function GlassAccordion({ children, className = '', variant = 'pills', bo
       variant,
       tint,
       blur,
+      glass: enableGlass,
       optics: {
         ...OPTICS,
         ...optics,
@@ -613,7 +616,7 @@ export function GlassAccordion({ children, className = '', variant = 'pills', bo
       },
       look: { '--glass-accordion-tint': `${Math.min(1, Math.max(0, tint)) * 100}%`, '--glass-accordion-blur': `${Math.max(0, blur)}px` } as CSSProperties,
     }),
-    [variant, tint, blur, optics],
+    [variant, tint, blur, optics, enableGlass],
   )
   if (variant === 'tiles')
     return (
@@ -674,22 +677,23 @@ export function GlassAccordionList({ children, className = '', ...rest }: GlassA
 /** One item: a trigger and the content it opens. `value` names it in the accordion's `value`. */
 export function GlassAccordionItem({ children, className = '', style, value, ...rest }: GlassAccordionItemProps) {
   const glass = useContext(GlassContext)
+  const useWebGL = glass?.glass !== false
   if (glass?.variant === 'tiles')
     return (
-      <AccordionItem data-glass-host="" data-glass-accordion-item="" className={`${TILE} ${FALLBACK} ${className}`} style={{ ...glass?.look, ...(style as CSSProperties) }} value={value} {...rest}>
+      <AccordionItem data-glass-host="" data-glass-accordion-item="" className={`${TILE} ${useWebGL ? FALLBACK : 'border border-black/8 bg-white/95 text-neutral-900 backdrop-blur-md'} ${className}`} style={{ ...glass?.look, ...(style as CSSProperties) }} value={value} {...rest}>
         {/* The glass layer must be the host's first child. */}
-        <GlassLayer material="clear" tint={glass?.tint ?? TINT} blur={glass?.blur ?? BLUR} swell={false} slack={SLACK} except={TILES} optics={glass?.optics ?? OPTICS} />
+        {useWebGL && <GlassLayer material="clear" tint={glass?.tint ?? TINT} blur={glass?.blur ?? BLUR} swell={false} slack={SLACK} except={TILES} optics={glass?.optics ?? OPTICS} />}
         {/* A slight shadow, under the glass: an outer box-shadow never paints inside its own box. */}
         <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[0_1px_2px_rgb(0_0_0/0.05)]" style={{ zIndex: -2 }} />
         {children}
       </AccordionItem>
     )
   return (
-    <AccordionItem role="listitem" data-glass-host="" data-glass-accordion-item={value ?? ''} className={`${PILL} ${FROST} ${className}`} style={{ ...glass?.look, ...(style as CSSProperties) }} value={value} {...rest}>
+    <AccordionItem role="listitem" data-glass-host={useWebGL ? '' : undefined} data-glass-accordion-item={value ?? ''} className={`${PILL} ${useWebGL ? FROST : 'bg-white text-neutral-900 ring-1 ring-black/8'} ${className}`} style={{ ...glass?.look, ...(style as CSSProperties) }} value={value} {...rest}>
       {/* The glass layer must be the host's first child. */}
-      <GlassLayer material="clear" tint={glass?.tint ?? TINT} blur={glass?.blur ?? BLUR} swell={false} slack={ROOM} except={PILLS} optics={glass?.optics ?? OPTICS} />
+      {useWebGL && <GlassLayer material="clear" tint={glass?.tint ?? TINT} blur={glass?.blur ?? BLUR} swell={false} slack={ROOM} except={PILLS} optics={glass?.optics ?? OPTICS} />}
       {/* A slight shadow, under the glass: an outer box-shadow never paints inside its own box. */}
-      <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[0_1px_2px_rgb(0_0_0/0.05)]" style={{ zIndex: -2 }} />
+      {useWebGL && <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[0_1px_2px_rgb(0_0_0/0.05)]" style={{ zIndex: -2 }} />}
       {/* What the pill shows is cut to its shape while it grows. (Not the pill itself: its glass reaches past its edge.) */}
       <div data-glass-accordion-clip="" className="relative size-full overflow-hidden rounded-[inherit]">
         {children}

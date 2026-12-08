@@ -39,6 +39,7 @@ import {
   GlassDialogClose,
 } from '../../components/liquid-glass/glass-dialog';
 import { ChatMessageSkeleton } from '../../components/ui/chat-message-skeleton';
+import { GlassCard } from '../../components/liquid-glass/glass-card';
 import {
   Attachment,
   AttachmentAction,
@@ -78,7 +79,7 @@ const SENDER_DIRECTORY = {
     role: 'معلم',
     avatar: avatarTeacher1,
     initials: 'ام',
-    tone: 'text-[#3754AA] dark:text-[#8FA8F0]',
+    tone: 'text-[#3b82f6] dark:text-[#60a5fa]',
   },
   s_ali: {
     id: 's_ali',
@@ -102,7 +103,7 @@ const SENDER_DIRECTORY = {
     role: 'معلم',
     avatar: avatarTeacher2,
     initials: 'اک',
-    tone: 'text-[#3754AA] dark:text-[#8FA8F0]',
+    tone: 'text-[#3b82f6] dark:text-[#60a5fa]',
   },
   s_parsa: {
     id: 's_parsa',
@@ -118,7 +119,7 @@ const SENDER_DIRECTORY = {
     role: 'معلم',
     avatar: avatarTeacher1,
     initials: 'اا',
-    tone: 'text-[#3754AA] dark:text-[#8FA8F0]',
+    tone: 'text-[#3b82f6] dark:text-[#60a5fa]',
   },
   t_razavi: {
     id: 't_razavi',
@@ -126,7 +127,7 @@ const SENDER_DIRECTORY = {
     role: 'معلم',
     avatar: avatarTeacher2,
     initials: 'ار',
-    tone: 'text-[#3754AA] dark:text-[#8FA8F0]',
+    tone: 'text-[#3b82f6] dark:text-[#60a5fa]',
   },
   t_nouri: {
     id: 't_nouri',
@@ -134,7 +135,7 @@ const SENDER_DIRECTORY = {
     role: 'معلم',
     avatar: avatarStudent2,
     initials: 'ان',
-    tone: 'text-[#3754AA] dark:text-[#8FA8F0]',
+    tone: 'text-[#3b82f6] dark:text-[#60a5fa]',
   },
   t_sharifi: {
     id: 't_sharifi',
@@ -142,7 +143,7 @@ const SENDER_DIRECTORY = {
     role: 'معلم',
     avatar: avatarTeacher1,
     initials: 'اش',
-    tone: 'text-[#3754AA] dark:text-[#8FA8F0]',
+    tone: 'text-[#3b82f6] dark:text-[#60a5fa]',
   },
   me: {
     ...CURRENT_USER,
@@ -155,7 +156,7 @@ const INITIAL_GROUPS = [
     id: 'g1',
     name: 'یازدهم ۱ — ریاضی ۲',
     shortCode: 'ر۲',
-    avatarBg: 'bg-[#3754AA] text-white',
+    avatarBg: 'bg-[#3b82f6] text-white',
     teacher: 'استاد محمدی',
     code: 'K11-4281',
     membersCount: 28,
@@ -577,9 +578,9 @@ function UserAvatar({ sender, size = 'md' }) {
       aria-label={sender.name}
       className={`${dim} rounded-full shrink-0 flex items-center justify-center font-bold select-none ring-2 ring-white dark:ring-gray-800 ${
         sender.id === 'me'
-          ? 'bg-[#3754AA] text-white'
+          ? 'bg-[#3b82f6] text-white'
           : sender.role === 'معلم'
-            ? 'bg-[#3754AA]/15 text-[#3754AA] dark:bg-[#3754AA]/30 dark:text-[#B3C6F8]'
+            ? 'bg-[#3b82f6]/15 text-[#3b82f6] dark:bg-[#3b82f6]/30 dark:text-[#bfdbfe]'
             : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200'
       }`}
     >
@@ -742,7 +743,7 @@ function ChatMessageRow({
       {/* Compact sender name header above attachments when message has no text bubble */}
       {isFirstInGroup && !hasTextBubble && (
         <div dir="rtl" className="flex items-center gap-1.5 text-xs px-1">
-          <span className={`font-bold truncate ${isMe ? 'text-[#3754AA] dark:text-[#8FA8F0]' : sender.tone}`}>
+          <span className={`font-bold truncate ${isMe ? 'text-[#3b82f6] dark:text-[#60a5fa]' : sender.tone}`}>
             {sender.name}
           </span>
           <span aria-hidden="true" className="text-gray-300 dark:text-gray-600">
@@ -777,7 +778,7 @@ function ChatMessageRow({
             className={`${
               isHighlighted ? 'ring-2 ring-amber-400/90 dark:ring-amber-400/70' : ''
             } ${
-              isMenuOpen && isMe ? 'ring-2 ring-white/60 dark:ring-[#8FA8F0]/70' : ''
+              isMenuOpen && isMe ? 'ring-2 ring-white/60 dark:ring-[#60a5fa]/70' : ''
             }`}
           >
             <AttachmentMedia variant="image">
@@ -833,14 +834,14 @@ function ChatMessageRow({
           dir="rtl"
           className={`relative min-w-[140px] max-w-full px-4 py-2.5 transition-all duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${bubbleRadius} ${
             isMe
-              ? 'bg-[#3754AA] text-white shadow-[0_2px_10px_rgba(55,84,170,0.22)] cursor-pointer'
+              ? 'bg-[#3b82f6] text-white shadow-[0_2px_10px_rgba(59,130,246,0.22)] cursor-pointer'
               : 'bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 border border-gray-200/80 dark:border-gray-700/70 shadow-[0_1px_2px_rgba(0,0,0,0.04)]'
           } ${
             isHighlighted
               ? 'ring-2 ring-amber-400/90 dark:ring-amber-400/70'
               : ''
           } ${
-            isMenuOpen && isMe ? 'ring-2 ring-white/60 dark:ring-[#8FA8F0]/70' : ''
+            isMenuOpen && isMe ? 'ring-2 ring-white/60 dark:ring-[#60a5fa]/70' : ''
           }`}
         >
           {/* Sender name & role on the first message of each consecutive burst */}
@@ -884,7 +885,7 @@ function ChatMessageRow({
                   : 'bg-gray-50 dark:bg-gray-900/50 border-gray-200/75 dark:border-gray-700/70 text-gray-600 dark:text-gray-300'
               }`}
             >
-              <div className={`font-bold text-[11px] mb-0.5 ${isMe ? 'text-white' : 'text-[#3754AA] dark:text-[#8FA8F0]'}`}>
+              <div className={`font-bold text-[11px] mb-0.5 ${isMe ? 'text-white' : 'text-[#3b82f6] dark:text-[#60a5fa]'}`}>
                 پاسخ به {message.replyTo.senderName}
               </div>
               <p className="truncate opacity-85">{message.replyTo.text}</p>
@@ -923,7 +924,7 @@ function ChatMessageRow({
             className={`${
               isHighlighted ? 'ring-2 ring-amber-400/90 dark:ring-amber-400/70' : ''
             } ${
-              isMenuOpen && isMe ? 'ring-2 ring-white/60 dark:ring-[#8FA8F0]/70' : ''
+              isMenuOpen && isMe ? 'ring-2 ring-white/60 dark:ring-[#60a5fa]/70' : ''
             }`}
           >
             <AttachmentMedia variant="icon">
@@ -1001,7 +1002,7 @@ function ChatMessageRow({
               onClick={() => onReply(message, sender)}
               aria-label={`پاسخ به ${sender.name}`}
               title="پاسخ به این پیام"
-              className="w-8 h-8 rounded-full inline-flex items-center justify-center text-gray-400 hover:text-[#3754AA] dark:hover:text-[#8FA8F0] hover:bg-white dark:hover:bg-gray-800 border border-transparent hover:border-gray-200/80 dark:hover:border-gray-700/70 opacity-0 group-hover/msg:opacity-100 focus-visible:opacity-100 transition cursor-pointer shrink-0"
+              className="w-8 h-8 rounded-full inline-flex items-center justify-center text-gray-400 hover:text-[#3b82f6] dark:hover:text-[#60a5fa] hover:bg-white dark:hover:bg-gray-800 border border-transparent hover:border-gray-200/80 dark:hover:border-gray-700/70 opacity-0 group-hover/msg:opacity-100 focus-visible:opacity-100 transition cursor-pointer shrink-0"
             >
               <Reply className="size-3.5" />
             </button>
@@ -1022,8 +1023,8 @@ function StudentClassGroup() {
   // Mobile responsive view toggle
   const [mobileShowChat, setMobileShowChat] = useState(false);
 
-  // Chat loading skeleton state (@reui/c-skeleton-3)
-  const [isLoadingMessages, setIsLoadingMessages] = useState(true);
+  // Messages render immediately without skeleton flash
+  const [isLoadingMessages] = useState(false);
 
   // In-chat search & info panel
   const [chatSearchOpen, setChatSearchOpen] = useState(false);
@@ -1043,14 +1044,57 @@ function StudentClassGroup() {
   // Controlled Liquid Glass menu + Delete confirmation dialog
   const [openMenuId, setOpenMenuId] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
+  const [expandedNoticeKind, setExpandedNoticeKind] = useState(null); // null | 'important' | 'assignments'
+  const [selectedNoticeId, setSelectedNoticeId] = useState(null);
 
   const messagesEndRef = useRef(null);
   const composerInputRef = useRef(null);
   const composerWrapRef = useRef(null);
   const fileInputRef = useRef(null);
+  const noticeTabsRef = useRef(null);
+  const noticePillRef = useRef(null);
+  const noticePillMountedRef = useRef(false);
   const dragDepthRef = useRef(0);
   const shakeTimerRef = useRef(null);
   const loadTimerRef = useRef(null);
+
+  // transitions.dev: Tabs sliding orchestration for notice/assignment modal tabs
+  useEffect(() => {
+    if (!expandedNoticeKind) {
+      noticePillMountedRef.current = false;
+      return;
+    }
+    const bar = noticeTabsRef.current;
+    const pill = noticePillRef.current;
+    if (!bar || !pill) return;
+
+    const moveTo = (animate) => {
+      const active = bar.querySelector('[aria-selected="true"]') || bar.querySelector('.t-tab');
+      if (!active) return;
+      if (!animate) {
+        const prev = pill.style.transition;
+        pill.style.transition = 'none';
+        pill.style.transform = `translateX(${active.offsetLeft}px)`;
+        pill.style.width = `${active.offsetWidth}px`;
+        void pill.offsetWidth;
+        pill.style.transition = prev;
+      } else {
+        pill.style.transform = `translateX(${active.offsetLeft}px)`;
+        pill.style.width = `${active.offsetWidth}px`;
+      }
+    };
+
+    const raf = window.requestAnimationFrame(() => {
+      moveTo(noticePillMountedRef.current);
+      noticePillMountedRef.current = true;
+    });
+    const onResize = () => moveTo(false);
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [expandedNoticeKind]);
 
   // Persist groups in localStorage safely (falling back cleanly if large media exceeds quota)
   useEffect(() => {
@@ -1088,18 +1132,8 @@ function StudentClassGroup() {
     return () => window.removeEventListener('keydown', onKey);
   }, [previewImage]);
 
-  // Play @reui/c-skeleton-3 loading state on mount and whenever switching class groups
   useEffect(() => {
-    setIsLoadingMessages(true);
     setOpenMenuId(null);
-    if (loadTimerRef.current) window.clearTimeout(loadTimerRef.current);
-    loadTimerRef.current = window.setTimeout(() => {
-      setIsLoadingMessages(false);
-    }, 360);
-
-    return () => {
-      if (loadTimerRef.current) window.clearTimeout(loadTimerRef.current);
-    };
   }, [activeId]);
 
   useEffect(() => {
@@ -1383,17 +1417,17 @@ function StudentClassGroup() {
                       <GlassMenuItem onSelect={() => setSidebarFilter('all')}>
                         <BookOpen01 className="size-4" />
                         <span>همه گروه‌های کلاسی</span>
-                        {sidebarFilter === 'all' && <Check className="size-3.5 mr-auto text-[#3754AA] dark:text-[#8FA8F0]" />}
+                        {sidebarFilter === 'all' && <Check className="size-3.5 mr-auto text-[#3b82f6] dark:text-[#60a5fa]" />}
                       </GlassMenuItem>
                       <GlassMenuItem onSelect={() => setSidebarFilter('unread')}>
                         <Bell01 className="size-4" />
                         <span>دارای پیام جدید</span>
-                        {sidebarFilter === 'unread' && <Check className="size-3.5 mr-auto text-[#3754AA] dark:text-[#8FA8F0]" />}
+                        {sidebarFilter === 'unread' && <Check className="size-3.5 mr-auto text-[#3b82f6] dark:text-[#60a5fa]" />}
                       </GlassMenuItem>
                       <GlassMenuItem onSelect={() => setSidebarFilter('notices')}>
                         <CalendarDays className="size-4" />
                         <span>دارای اطلاعیه و تکلیف</span>
-                        {sidebarFilter === 'notices' && <Check className="size-3.5 mr-auto text-[#3754AA] dark:text-[#8FA8F0]" />}
+                        {sidebarFilter === 'notices' && <Check className="size-3.5 mr-auto text-[#3b82f6] dark:text-[#60a5fa]" />}
                       </GlassMenuItem>
                     </div>
                   </GlassMenuContent>
@@ -1408,7 +1442,7 @@ function StudentClassGroup() {
                   onChange={(e) => setSidebarSearch(e.target.value)}
                   placeholder="جست‌وجوی کلاس یا پیام..."
                   aria-label="جست‌وجوی گروه کلاسی"
-                  className="w-full h-10 rounded-full bg-white/90 dark:bg-gray-800/90 border border-gray-200/80 dark:border-gray-700/70 pr-10 pl-8 text-xs sm:text-[13px] text-gray-800 dark:text-gray-100 placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:border-[#3754AA] focus:ring-1 focus:ring-[#3754AA]/30 transition"
+                  className="w-full h-10 rounded-full bg-white/90 dark:bg-gray-800/90 border border-gray-200/80 dark:border-gray-700/70 pr-10 pl-8 text-xs sm:text-[13px] text-gray-800 dark:text-gray-100 placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:border-[#3b82f6] focus:ring-1 focus:ring-[#3b82f6]/30 transition"
                 />
                 {sidebarSearch && (
                   <button
@@ -1435,7 +1469,7 @@ function StudentClassGroup() {
                 <button
                   type="button"
                   onClick={() => setSidebarFilter('all')}
-                  className="text-[#3754AA] dark:text-[#8FA8F0] hover:underline cursor-pointer"
+                  className="text-[#3b82f6] dark:text-[#60a5fa] hover:underline cursor-pointer"
                 >
                   نمایش همه
                 </button>
@@ -1464,7 +1498,7 @@ function StudentClassGroup() {
                       onClick={() => handleSelectGroup(group.id)}
                       className={`w-full text-left rounded-2xl px-3 py-2.5 flex items-center gap-3 transition-all duration-150 cursor-pointer ${
                         isActive
-                          ? 'bg-white dark:bg-gray-800 shadow-[0_2px_10px_rgba(28,29,31,0.07)] dark:shadow-[0_2px_12px_rgba(0,0,0,0.3)] ring-1 ring-[#3754AA]/25 dark:ring-[#8FA8F0]/30'
+                          ? 'bg-white dark:bg-gray-800 shadow-[0_2px_10px_rgba(28,29,31,0.07)] dark:shadow-[0_2px_12px_rgba(0,0,0,0.3)] ring-1 ring-[#3b82f6]/25 dark:ring-[#60a5fa]/30'
                           : 'hover:bg-white/65 dark:hover:bg-gray-800/55'
                       }`}
                     >
@@ -1484,7 +1518,7 @@ function StudentClassGroup() {
                             dir="rtl"
                             className={`text-[13.5px] font-bold truncate text-left ${
                               isActive
-                                ? 'text-[#3754AA] dark:text-[#A9BDF5]'
+                                ? 'text-[#3b82f6] dark:text-[#93c5fd]'
                                 : 'text-gray-800 dark:text-gray-100'
                             }`}
                           >
@@ -1504,7 +1538,7 @@ function StudentClassGroup() {
                                 <span
                                   className={
                                     lastMsg.senderId === 'me'
-                                      ? 'text-[#3754AA] dark:text-[#8FA8F0] font-semibold'
+                                      ? 'text-[#3b82f6] dark:text-[#60a5fa] font-semibold'
                                       : 'text-gray-600 dark:text-gray-300 font-semibold'
                                   }
                                 >
@@ -1518,7 +1552,7 @@ function StudentClassGroup() {
                           </p>
 
                           {group.unreadCount > 0 && !isActive && (
-                            <span className="min-w-5 h-5 px-1.5 rounded-full bg-[#3754AA] text-white text-[10.5px] font-bold inline-flex items-center justify-center shrink-0 tabular-nums">
+                            <span className="min-w-5 h-5 px-1.5 rounded-full bg-[#3b82f6] text-white text-[10.5px] font-bold inline-flex items-center justify-center shrink-0 tabular-nums">
                               {group.unreadCount}
                             </span>
                           )}
@@ -1551,12 +1585,12 @@ function StudentClassGroup() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.14 }}
-                  className="absolute inset-0 z-30 bg-[#3754AA]/12 dark:bg-[#3754AA]/22 backdrop-blur-xs border-2 border-dashed border-[#3754AA] dark:border-[#8FA8F0] rounded-[22px] flex flex-col items-center justify-center gap-2 pointer-events-none"
+                  className="absolute inset-0 z-30 bg-[#3b82f6]/12 dark:bg-[#3b82f6]/22 backdrop-blur-xs border-2 border-dashed border-[#3b82f6] dark:border-[#60a5fa] rounded-[22px] flex flex-col items-center justify-center gap-2 pointer-events-none"
                 >
-                  <div className="size-12 rounded-2xl bg-white dark:bg-gray-800 text-[#3754AA] dark:text-[#A9BDF5] shadow-md flex items-center justify-center">
+                  <div className="size-12 rounded-2xl bg-white dark:bg-gray-800 text-[#3b82f6] dark:text-[#93c5fd] shadow-md flex items-center justify-center">
                     <Paperclip className="size-5" />
                   </div>
-                  <p className="text-sm font-bold text-[#3754AA] dark:text-[#D5E1FC]">
+                  <p className="text-sm font-bold text-[#3b82f6] dark:text-[#dbeafe]">
                     تصویر یا فایل را اینجا رها کنید
                   </p>
                   <p className="text-xs text-gray-600 dark:text-gray-300">
@@ -1614,7 +1648,7 @@ function StudentClassGroup() {
                   title="جست‌وجو در پیام‌ها"
                   className={`w-9 h-9 rounded-full inline-flex items-center justify-center transition cursor-pointer ${
                     chatSearchOpen
-                      ? 'bg-[#3754AA]/12 text-[#3754AA] dark:bg-[#3754AA]/30 dark:text-[#A9BDF5]'
+                      ? 'bg-[#3b82f6]/12 text-[#3b82f6] dark:bg-[#3b82f6]/30 dark:text-[#93c5fd]'
                       : 'text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700/60 hover:text-gray-800 dark:hover:text-gray-100'
                   }`}
                 >
@@ -1628,14 +1662,14 @@ function StudentClassGroup() {
                   title="اطلاعیه‌ها و اعضا"
                   className={`relative h-9 px-3 rounded-full inline-flex items-center gap-1.5 text-xs font-semibold transition cursor-pointer whitespace-nowrap ${
                     infoDrawerOpen
-                      ? 'bg-[#3754AA] text-white'
+                      ? 'bg-[#3b82f6] text-white'
                       : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/60'
                   }`}
                 >
                   <Users01 className="size-4 shrink-0" />
                   <span className="hidden sm:inline">اطلاعیه‌ها و اعضا</span>
                   {activeGroup.notices?.length > 0 && !infoDrawerOpen && (
-                    <span className="text-[11px] text-[#3754AA] dark:text-[#8FA8F0] tabular-nums">
+                    <span className="text-[11px] text-[#3b82f6] dark:text-[#60a5fa] tabular-nums">
                       ({activeGroup.notices.length})
                     </span>
                   )}
@@ -1696,7 +1730,7 @@ function StudentClassGroup() {
                       dir="rtl"
                       className="h-full flex flex-col items-center justify-center text-center py-12 px-4"
                     >
-                      <div className="w-12 h-12 rounded-2xl bg-[#3754AA]/10 dark:bg-[#3754AA]/25 text-[#3754AA] dark:text-[#8FA8F0] flex items-center justify-center mb-3">
+                      <div className="w-12 h-12 rounded-2xl bg-[#3b82f6]/10 dark:bg-[#3b82f6]/25 text-[#3b82f6] dark:text-[#60a5fa] flex items-center justify-center mb-3">
                         <Sparkles className="size-5" />
                       </div>
                       <h2 className="text-sm font-bold text-gray-800 dark:text-gray-100">
@@ -1764,14 +1798,14 @@ function StudentClassGroup() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 6 }}
                         transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-                        className="mb-2.5 flex items-center justify-between gap-3 rounded-2xl bg-[#3754AA]/[0.07] dark:bg-[#3754AA]/20 border border-[#3754AA]/20 dark:border-[#6A86DF]/30 px-3.5 py-2"
+                        className="mb-2.5 flex items-center justify-between gap-3 rounded-2xl bg-[#3b82f6]/[0.07] dark:bg-[#3b82f6]/20 border border-[#3b82f6]/20 dark:border-[#6A86DF]/30 px-3.5 py-2"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
-                          <span className="w-7 h-7 rounded-full bg-[#3754AA]/15 dark:bg-[#3754AA]/35 text-[#3754AA] dark:text-[#A9BDF5] inline-flex items-center justify-center shrink-0">
+                          <span className="w-7 h-7 rounded-full bg-[#3b82f6]/15 dark:bg-[#3b82f6]/35 text-[#3b82f6] dark:text-[#93c5fd] inline-flex items-center justify-center shrink-0">
                             {editingMessage ? <Pencil className="size-3.5" /> : <Reply className="size-3.5" />}
                           </span>
                           <div className="min-w-0">
-                            <div className="text-[11.5px] font-bold text-[#3754AA] dark:text-[#A9BDF5]">
+                            <div className="text-[11.5px] font-bold text-[#3b82f6] dark:text-[#93c5fd]">
                               {editingMessage
                                 ? 'در حال ویرایش پیام'
                                 : `پاسخ به ${replyingTo.senderName}`}
@@ -1821,7 +1855,7 @@ function StudentClassGroup() {
                                   className="size-9 rounded-xl object-cover shrink-0 border border-gray-200/70 dark:border-gray-700/70"
                                 />
                               ) : (
-                                <div className="size-9 rounded-xl bg-[#3754AA]/[0.08] dark:bg-[#3754AA]/25 text-[#3754AA] dark:text-[#A9BDF5] flex items-center justify-center shrink-0">
+                                <div className="size-9 rounded-xl bg-[#3b82f6]/[0.08] dark:bg-[#3b82f6]/25 text-[#3b82f6] dark:text-[#93c5fd] flex items-center justify-center shrink-0">
                                   <FileIcon className="size-4" aria-hidden="true" />
                                 </div>
                               )}
@@ -1868,14 +1902,14 @@ function StudentClassGroup() {
                       onClick={() => fileInputRef.current?.click()}
                       aria-label="پیوست تصویر یا فایل"
                       title="ارسال تصویر یا فایل"
-                      className="size-11 rounded-2xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-[#18191C] hover:border-[#3754AA]/50 hover:text-[#3754AA] dark:hover:text-[#A9BDF5] text-gray-500 dark:text-gray-400 inline-flex items-center justify-center transition cursor-pointer shrink-0 disabled:opacity-45 disabled:pointer-events-none"
+                      className="size-11 rounded-2xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-[#18191C] hover:border-[#3b82f6]/50 hover:text-[#3b82f6] dark:hover:text-[#93c5fd] text-gray-500 dark:text-gray-400 inline-flex items-center justify-center transition cursor-pointer shrink-0 disabled:opacity-45 disabled:pointer-events-none"
                     >
                       <Paperclip className="size-[18px]" />
                     </button>
 
                     <div
                       ref={composerWrapRef}
-                      className={`t-input flex-1 rounded-2xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-[#18191C] focus-within:border-[#3754AA] dark:focus-within:border-[#6A86DF] focus-within:bg-white dark:focus-within:bg-[#1C1D21] transition ${
+                      className={`t-input flex-1 rounded-2xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-[#18191C] focus-within:border-[#3b82f6] dark:focus-within:border-[#6A86DF] focus-within:bg-white dark:focus-within:bg-[#1C1D21] transition ${
                         inputError ? 'is-error' : ''
                       } ${inputShaking ? 'is-shaking' : ''}`}
                     >
@@ -1905,7 +1939,7 @@ function StudentClassGroup() {
                     <button
                       type="submit"
                       aria-label={editingMessage ? 'ذخیره ویرایش پیام' : 'ارسال پیام'}
-                      className="h-11 px-4 sm:px-5 rounded-2xl bg-[#3754AA] hover:bg-[#2E4791] active:scale-[0.98] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 shadow-sm shadow-[#3754AA]/25 transition cursor-pointer shrink-0 whitespace-nowrap"
+                      className="h-11 px-4 sm:px-5 rounded-2xl bg-[#3b82f6] hover:bg-[#2563eb] active:scale-[0.98] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 shadow-sm shadow-[#3b82f6]/25 transition cursor-pointer shrink-0 whitespace-nowrap"
                     >
                       {editingMessage ? (
                         <>
@@ -1956,19 +1990,29 @@ function StudentClassGroup() {
                       {activeGroup.notices?.length > 0 ? (
                         <div className="space-y-2.5">
                           {activeGroup.notices.map((n) => (
-                            <div
+                            <button
                               key={n.id}
-                              className="p-3 rounded-2xl bg-gray-50 dark:bg-gray-900/50 border border-gray-200/70 dark:border-gray-700/60"
+                              type="button"
+                              onClick={() => {
+                                setSelectedNoticeId(n.id);
+                                setExpandedNoticeKind(
+                                  n.status === 'تکلیف' ? 'assignments' : 'important'
+                                );
+                              }}
+                              className="w-full text-right p-3 rounded-2xl bg-gray-50 dark:bg-gray-900/50 border border-gray-200/70 dark:border-gray-700/60 hover:border-[#3b82f6]/50 hover:bg-blue-50/45 dark:hover:bg-blue-950/30 transition cursor-pointer group"
                             >
-                              <div className="text-xs font-bold text-gray-800 dark:text-gray-100 leading-snug">
-                                {n.title}
+                              <div className="flex items-start justify-between gap-2">
+                                <div className="text-xs font-bold text-gray-800 dark:text-gray-100 leading-snug">
+                                  {n.title}
+                                </div>
+                                <Maximize2 className="size-3.5 shrink-0 text-gray-400 group-hover:text-[#3b82f6] transition mt-0.5" />
                               </div>
                               <div className="mt-1.5 flex items-center gap-1.5 text-[11px] text-gray-500 dark:text-gray-400">
                                 <span
                                   className={
                                     n.status === 'مهم'
                                       ? 'text-rose-600 dark:text-rose-400 font-semibold'
-                                      : 'text-[#3754AA] dark:text-[#8FA8F0] font-semibold'
+                                      : 'text-[#3b82f6] dark:text-[#60a5fa] font-semibold'
                                   }
                                 >
                                   {n.status}
@@ -1976,7 +2020,7 @@ function StudentClassGroup() {
                                 <span aria-hidden="true">·</span>
                                 <span>موعد: {n.date}</span>
                               </div>
-                            </div>
+                            </button>
                           ))}
                         </div>
                       ) : (
@@ -2066,7 +2110,7 @@ function StudentClassGroup() {
                   <button
                     type="button"
                     onClick={() => downloadAttachment(previewImage)}
-                    className="h-9 px-3.5 rounded-xl bg-[#3754AA] hover:bg-[#2E4791] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition cursor-pointer"
+                    className="h-9 px-3.5 rounded-xl bg-[#3b82f6] hover:bg-[#2563eb] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition cursor-pointer"
                   >
                     <Download className="size-3.5" />
                     <span>دانلود</span>
@@ -2084,6 +2128,173 @@ function StudentClassGroup() {
             </motion.div>
           </motion.div>
         )}
+      </AnimatePresence>
+
+      {/* Expanded Liquid Glass Modal for Active Class Important Notices & Assignments */}
+      <AnimatePresence>
+        {expandedNoticeKind && (() => {
+          const activeNotices = activeGroup.notices || [];
+          const importantItems = activeNotices.filter((n) => n.status !== 'تکلیف');
+          const assignmentItems = activeNotices.filter((n) => n.status === 'تکلیف');
+          const hasBothTabs = importantItems.length > 0 && assignmentItems.length > 0;
+          const isAssignments = expandedNoticeKind === 'assignments';
+          const items = isAssignments ? assignmentItems : importantItems;
+
+          return (
+            <motion.div
+              dir="rtl"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setExpandedNoticeKind(null)}
+              onKeyDown={(e) => {
+                if (e.key === 'Escape') setExpandedNoticeKind(null);
+              }}
+              tabIndex={-1}
+              className="fixed inset-0 z-50 bg-slate-950/45 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+            >
+              <motion.div
+                initial={{ opacity: 0, scale: 0.86, y: 18 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.9, y: 12 }}
+                transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                onClick={(e) => e.stopPropagation()}
+                className="w-full max-w-xl"
+              >
+                <GlassCard
+                  material="clear"
+                  tint={0.9}
+                  blur={14}
+                  optics={{
+                    tintColor: '#ffffff',
+                    borderColor: '#e5e7eb',
+                    borderAlpha: 0.85,
+                    borderWidth: 1,
+                    refraction: 1.05,
+                    saturation: 1.35,
+                  }}
+                  className="w-full max-h-[82vh] flex flex-col overflow-hidden rounded-[28px] p-5 sm:p-6 text-gray-900 shadow-2xl"
+                >
+                  <div className="flex items-start justify-between gap-3 pb-4 border-b border-gray-200/80">
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <span
+                          className={`inline-flex items-center justify-center w-8 h-8 rounded-xl ${
+                            isAssignments
+                              ? 'bg-[#3b82f6]/12 text-[#3b82f6]'
+                              : 'bg-rose-500/12 text-rose-600'
+                          }`}
+                        >
+                          <Bell01 className="size-4" />
+                        </span>
+                        <h3 className="text-base sm:text-lg font-bold text-gray-900">
+                          {isAssignments ? 'تکالیف این کلاس' : 'اطلاعیه‌های مهم این کلاس'}
+                        </h3>
+                      </div>
+                      <p className="text-xs text-gray-500 mt-1">
+                        {activeGroup.title} ·{' '}
+                        {items.length > 0
+                          ? isAssignments
+                            ? `${items.length} تکلیف ثبت‌شده`
+                            : `${items.length} اطلاعیه مهم`
+                          : isAssignments
+                          ? 'تاکنون تکلیفی ثبت نشده است'
+                          : 'اطلاعیه مهمی ثبت نشده است'}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setExpandedNoticeKind(null)}
+                      aria-label="بستن پنجره"
+                      className="size-9 rounded-full bg-gray-100/90 hover:bg-gray-200 text-gray-600 inline-flex items-center justify-center transition cursor-pointer shrink-0"
+                    >
+                      <X className="size-4" />
+                    </button>
+                  </div>
+
+                  {hasBothTabs && (
+                    <div className="pt-3 pb-3">
+                      <div ref={noticeTabsRef} className="t-tabs" role="tablist" aria-label="بخش‌های اطلاعیه کلاس">
+                        <span ref={noticePillRef} className="t-tabs-pill" aria-hidden="true" />
+                        <button
+                          type="button"
+                          role="tab"
+                          aria-selected={!isAssignments}
+                          onClick={() => setExpandedNoticeKind('important')}
+                          className="t-tab"
+                        >
+                          اطلاعیه‌های مهم
+                        </button>
+                        <button
+                          type="button"
+                          role="tab"
+                          aria-selected={isAssignments}
+                          onClick={() => setExpandedNoticeKind('assignments')}
+                          className="t-tab"
+                        >
+                          تکالیف کلاس
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  <div key={expandedNoticeKind} className="t-tab-panel flex-1 overflow-y-auto space-y-2.5 pl-1 pt-1">
+                    {items.length > 0 ? (
+                      items.map((item) => {
+                        const isHighlighted = item.id === selectedNoticeId;
+                        return (
+                          <div
+                            key={item.id}
+                            className={`p-3.5 rounded-2xl border transition ${
+                              isHighlighted
+                                ? 'bg-[#3b82f6]/[0.08] border-[#3b82f6]/45 shadow-xs'
+                                : 'bg-white/80 border-gray-200/80 hover:border-[#3b82f6]/35'
+                            }`}
+                          >
+                            <div className="flex items-start justify-between gap-2">
+                              <div className="text-sm font-bold text-gray-900 leading-snug">
+                                {item.title}
+                              </div>
+                              <span
+                                className={`shrink-0 text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${
+                                  item.status === 'مهم'
+                                    ? 'bg-rose-500/12 text-rose-600'
+                                    : item.status === 'تکلیف'
+                                    ? 'bg-[#3b82f6]/12 text-[#3b82f6]'
+                                    : 'bg-sky-500/12 text-sky-700'
+                                }`}
+                              >
+                                {item.status}
+                              </span>
+                            </div>
+
+                            <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-gray-500">
+                              <span className="font-semibold text-gray-700">
+                                {activeGroup.teacher}
+                              </span>
+                              <span aria-hidden="true">·</span>
+                              <span className="inline-flex items-center gap-1">
+                                <CalendarDays className="size-3.5 text-[#3b82f6]" />
+                                موعد: {item.date}
+                              </span>
+                            </div>
+                          </div>
+                        );
+                      })
+                    ) : (
+                      <div className="py-10 text-center text-sm text-gray-500">
+                        {isAssignments
+                          ? 'برای این کلاس تاکنون تکلیفی ثبت نشده است.'
+                          : 'برای این کلاس اطلاعیه مهمی ثبت نشده است.'}
+                      </div>
+                    )}
+                  </div>
+                </GlassCard>
+              </motion.div>
+            </motion.div>
+          );
+        })()}
       </AnimatePresence>
 
       {/* Delete Confirmation Liquid Glass Dialog (exact match to StudentTeachersQA.jsx) */}

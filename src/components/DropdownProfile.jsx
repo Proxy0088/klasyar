@@ -6,7 +6,8 @@ import Transition from '../utils/Transition';
 import UserAvatar from '../images/user-avatar-32.png';
 
 function DropdownProfile({
-  align
+  align,
+  mode = 'teacher',
 }) {
   const navigate = useNavigate();
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -19,8 +20,11 @@ function DropdownProfile({
     }
   })();
 
-  const displayName = auth?.fullName || (auth?.role === 'student' ? 'سارا رضایی' : 'استاد محمدی');
-  const displayRole = auth?.role === 'student' ? 'دانش‌آموز' : 'معلم';
+  const matchesPanelRole = auth?.role === mode;
+  const displayName =
+    (matchesPanelRole && auth?.fullName) ||
+    (mode === 'student' ? 'سارا رضایی' : 'استاد محمدی');
+  const displayRole = mode === 'student' ? 'دانش‌آموز' : 'معلم';
 
   const trigger = useRef(null);
   const dropdown = useRef(null);

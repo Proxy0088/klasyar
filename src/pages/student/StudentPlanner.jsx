@@ -268,8 +268,8 @@ function StudentPlanner() {
 
   const doneCount = tasks.filter((t) => t.done).length;
   const progressPercent = tasks.length > 0 ? Math.round((doneCount / tasks.length) * 100) : 0;
-  const ringColor = currentTheme === 'dark' ? '#c6cace' : '#3d4551';
-  const ringTrackColor = currentTheme === 'dark' ? '#3d4551' : '#c6cace';
+  const ringColor = currentTheme === 'dark' ? '#60a5fa' : '#3b82f6';
+  const ringTrackColor = currentTheme === 'dark' ? '#1e293b' : '#dbeafe';
 
   return (
     <div className="flex-1 flex flex-col bg-gray-100 dark:bg-gray-900">
@@ -590,8 +590,9 @@ function StudentPlanner() {
                   ariaLabel="درصد پیشرفت کارهای امروز"
                   color={ringColor}
                   trackColor={ringTrackColor}
+                  duration={0.65}
                   inView={false}
-                  className="text-gray-800 dark:text-gray-100"
+                  className="text-[#3754aa] dark:text-[#60a5fa]"
                 />
               </div>
               <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">

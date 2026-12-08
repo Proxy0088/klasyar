@@ -38,24 +38,30 @@ const SUBJECTS = ['همه', 'ریاضی ۲', 'فیزیک ۳', 'شیمی', 'هن�
 const SUBJECT_FILTER_OPTIONS = [...SUBJECTS].reverse().map((s) => ({ value: s, label: s }));
 const SUBJECT_OPTIONS = SUBJECTS.filter((s) => s !== 'همه').map((s) => ({ value: s, label: s }));
 
-// Site brand blue (#3754AA) for the newest question
+// Site brand blue (#3b82f6) for the newest question
 const BRAND_NEWEST_PALETTE = {
-  card: 'bg-[#3754AA]/[0.07] dark:bg-[#3754AA]/20 border-[#3754AA]/30 dark:border-[#6A86DF]/35',
-  badge: 'bg-[#3754AA]/12 text-[#2B438C] dark:text-[#A9BDF5] border-[#3754AA]/25 dark:border-[#6A86DF]/30',
-  grade: 'bg-white/85 dark:bg-[#1E2A4D]/70 text-[#2B438C] dark:text-[#C4D3FA] border-[#3754AA]/20 dark:border-[#6A86DF]/25',
-  accentBar: 'bg-[#3754AA]',
+  card: 'bg-[#3b82f6]/[0.07] dark:bg-[#3b82f6]/20 border-[#3b82f6]/30 dark:border-[#60a5fa]/35',
+  badge: 'bg-[#3b82f6]/12 text-[#1d4ed8] dark:text-[#93c5fd] border-[#3b82f6]/25 dark:border-[#60a5fa]/30',
+  grade: 'bg-white/85 dark:bg-[#1e3a8a]/70 text-[#1d4ed8] dark:text-[#bfdbfe] border-[#3b82f6]/20 dark:border-[#60a5fa]/25',
+  accentBar: 'bg-[#3b82f6]',
 };
 
-// Calm, muted sage green (non-neon, editorial) for answered questions
+// Soft ice-blue palette for answered questions
 const ANSWERED_SAGE_PALETTE = {
-  card: 'bg-[#F1F6F3] dark:bg-[#15241E]/85 border-[#C7DDD2] dark:border-[#29473B]',
-  badge: 'bg-[#2E6F5E]/12 text-[#235749] dark:text-[#96C7B8] border-[#2E6F5E]/20 dark:border-[#4A8B78]/30',
-  grade: 'bg-white/85 dark:bg-[#1B3028] text-[#235749] dark:text-[#B3D8CD] border-[#C7DDD2] dark:border-[#325748]',
-  accentBar: 'bg-[#2E6F5E]',
+  card: 'bg-[#f0f7ff] dark:bg-[#16233b]/85 border-[#bfdbfe] dark:border-[#1e3a8a]',
+  badge: 'bg-[#3b82f6]/12 text-[#1d4ed8] dark:text-[#93c5fd] border-[#3b82f6]/20 dark:border-[#60a5fa]/30',
+  grade: 'bg-white/90 dark:bg-[#1e3a8a]/60 text-[#1d4ed8] dark:text-[#bfdbfe] border-[#bfdbfe] dark:border-[#2563eb]/40',
+  accentBar: 'bg-[#3b82f6]',
 };
 
-// Curated distinct card palettes so every new question gets a fresh, harmonious color
+// Cool blue & slate card palettes aligned with the site palette
 const CARD_PALETTES = [
+  {
+    card: 'bg-blue-50/75 dark:bg-blue-950/30 border-blue-200/80 dark:border-blue-800/60',
+    badge: 'bg-blue-500/15 text-blue-700 dark:text-blue-300 border-blue-500/20',
+    grade: 'bg-white/80 dark:bg-blue-900/50 text-blue-800 dark:text-blue-200 border-blue-200/70 dark:border-blue-700/60',
+    accentBar: 'bg-blue-500',
+  },
   {
     card: 'bg-sky-50/75 dark:bg-sky-950/30 border-sky-200/80 dark:border-sky-800/60',
     badge: 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/20',
@@ -63,34 +69,16 @@ const CARD_PALETTES = [
     accentBar: 'bg-sky-500',
   },
   {
-    card: 'bg-emerald-50/75 dark:bg-emerald-950/30 border-emerald-200/80 dark:border-emerald-800/60',
-    badge: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/20',
-    grade: 'bg-white/80 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200 border-emerald-200/70 dark:border-emerald-700/60',
-    accentBar: 'bg-emerald-500',
+    card: 'bg-slate-50/85 dark:bg-slate-900/55 border-slate-200/80 dark:border-slate-700/60',
+    badge: 'bg-blue-500/12 text-blue-700 dark:text-blue-300 border-blue-500/20',
+    grade: 'bg-white/85 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 border-slate-200/70 dark:border-slate-700/60',
+    accentBar: 'bg-blue-600',
   },
   {
-    card: 'bg-amber-50/75 dark:bg-amber-950/30 border-amber-200/80 dark:border-amber-800/60',
-    badge: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/20',
-    grade: 'bg-white/80 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 border-amber-200/70 dark:border-amber-700/60',
-    accentBar: 'bg-amber-500',
-  },
-  {
-    card: 'bg-rose-50/75 dark:bg-rose-950/30 border-rose-200/80 dark:border-rose-800/60',
-    badge: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/20',
-    grade: 'bg-white/80 dark:bg-rose-900/50 text-rose-800 dark:text-rose-200 border-rose-200/70 dark:border-rose-700/60',
-    accentBar: 'bg-rose-500',
-  },
-  {
-    card: 'bg-indigo-50/75 dark:bg-indigo-950/30 border-indigo-200/80 dark:border-indigo-800/60',
-    badge: 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-500/20',
-    grade: 'bg-white/80 dark:bg-indigo-900/50 text-indigo-800 dark:text-indigo-200 border-indigo-200/70 dark:border-indigo-700/60',
-    accentBar: 'bg-indigo-500',
-  },
-  {
-    card: 'bg-teal-50/75 dark:bg-teal-950/30 border-teal-200/80 dark:border-teal-800/60',
-    badge: 'bg-teal-500/15 text-teal-700 dark:text-teal-300 border-teal-500/20',
-    grade: 'bg-white/80 dark:bg-teal-900/50 text-teal-800 dark:text-teal-200 border-teal-200/70 dark:border-teal-700/60',
-    accentBar: 'bg-teal-500',
+    card: 'bg-cyan-50/70 dark:bg-cyan-950/30 border-cyan-200/80 dark:border-cyan-800/60',
+    badge: 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border-cyan-500/20',
+    grade: 'bg-white/80 dark:bg-cyan-900/50 text-cyan-800 dark:text-cyan-200 border-cyan-200/70 dark:border-cyan-700/60',
+    accentBar: 'bg-cyan-500',
   },
 ];
 
@@ -635,7 +623,7 @@ function StudentTeachersQA() {
                               >
                                 <div
                                   className={`text-xs font-bold mb-1 ${
-                                    isNewest ? 'text-white' : 'text-[#235749] dark:text-[#96C7B8]'
+                                    isNewest ? 'text-white' : 'text-[#2563eb] dark:text-[#93c5fd]'
                                   }`}
                                 >
                                   {ans.teacher}
@@ -672,7 +660,7 @@ function StudentTeachersQA() {
                           material="tinted"
                           optics={{ borderColor: '#ffffff', borderAlpha: 0.35, borderWidth: 1 }}
                           style={{ animationDelay: `${Math.min(index, 6) * 55}ms` }}
-                          className="t-qa-item relative overflow-hidden rounded-2xl p-5 bg-[#3754AA] text-white"
+                          className="t-qa-item relative overflow-hidden rounded-2xl p-5 bg-[#3b82f6] text-white"
                         >
                           {cardInner}
                         </GlassCard>

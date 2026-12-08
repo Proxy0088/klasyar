@@ -1,6 +1,41 @@
 @import "tailwindcss/theme";
 @import "tailwindcss/utilities";
 
+/* transitions.dev — Text states swap */
+:root {
+  --text-swap-dur: 150ms;
+  --text-swap-translate-y: 4px;
+  --text-swap-blur: 2px;
+  --text-swap-ease: ease-in-out;
+}
+
+.t-text-swap {
+  display: inline-block;
+  transform: translateY(0);
+  filter: blur(0);
+  opacity: 1;
+  transition:
+    transform var(--text-swap-dur) var(--text-swap-ease),
+    filter    var(--text-swap-dur) var(--text-swap-ease),
+    opacity   var(--text-swap-dur) var(--text-swap-ease);
+  will-change: transform, filter, opacity;
+}
+.t-text-swap.is-exit {
+  transform: translateY(calc(var(--text-swap-translate-y) * -1));
+  filter: blur(var(--text-swap-blur));
+  opacity: 0;
+}
+.t-text-swap.is-enter-start {
+  transform: translateY(var(--text-swap-translate-y));
+  filter: blur(var(--text-swap-blur));
+  opacity: 0;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-text-swap { transition: none !important; }
+}
+
 /* Scoped styles for Liquid Glass #faq (GlassAccordion) and #visit (GlassCard) islands on index.html */
 
 #faq-glass-root {
@@ -20,6 +55,40 @@
     padding-top: 0;
     max-width: 100%;
   }
+}
+
+#faq-glass-root [data-glass-accordion-item] {
+  position: relative !important;
+  isolation: isolate !important;
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  color: #1c1d1f !important;
+  border: 1px solid #e5e7eb !important;
+  box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.06) !important;
+}
+
+#faq-glass-root [data-glass-accordion-item] > canvas {
+  display: none !important;
+}
+
+#faq-glass-root [data-glass-accordion-clip],
+#faq-glass-root [data-glass-accordion-heading],
+#faq-glass-root [data-glass-accordion-heading] button {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+#faq-glass-root [data-glass-accordion-item][data-glass-ready] {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+}
+
+#faq-glass-root [data-glass-accordion-item] [data-glass-accordion-heading],
+#faq-glass-root [data-glass-accordion-item] [data-glass-accordion-heading] button,
+#faq-glass-root [data-glass-accordion-item] [data-glass-accordion-panel] {
+  color: #333333 !important;
 }
 
 #faq-glass-root [data-glass-accordion-item]:not([data-open]) {
@@ -141,4 +210,89 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 16px;
+}
+
+/* Restore .m-btn / .m-round / .m-link hover animations across all devices (including touch-capable laptops) and RTL/LTR */
+#opening .op-copy .m-btn {
+  position: relative;
+  z-index: 4;
+}
+
+.m-btn__label,
+.m-btn__disc {
+  position: relative;
+  z-index: 1;
+}
+
+.m-btn::before {
+  clip-path: circle(22px at calc(100% - 28px) 50%);
+}
+
+#opening .op-copy .m-btn::before,
+[dir="rtl"] .m-btn::before {
+  clip-path: circle(22px at 28px 50%);
+}
+
+[dir="ltr"] #opening .op-copy .m-btn::before {
+  clip-path: circle(22px at calc(100% - 28px) 50%);
+}
+
+.m-btn:hover::before,
+.m-btn:focus-visible::before {
+  clip-path: circle(150% at calc(100% - 28px) 50%);
+}
+
+#opening .op-copy .m-btn:hover::before,
+#opening .op-copy .m-btn:focus-visible::before,
+[dir="rtl"] .m-btn:hover::before,
+[dir="rtl"] .m-btn:focus-visible::before {
+  clip-path: circle(150% at 28px 50%);
+}
+
+[dir="ltr"] #opening .op-copy .m-btn:hover::before,
+[dir="ltr"] #opening .op-copy .m-btn:focus-visible::before {
+  clip-path: circle(150% at calc(100% - 28px) 50%);
+}
+
+.m-btn:hover .m-btn__label,
+.m-btn:focus-visible .m-btn__label {
+  color: var(--color-5);
+}
+
+.m-btn:hover .m-btn__disc svg,
+.m-btn:focus-visible .m-btn__disc svg {
+  transform: translateX(4px);
+}
+
+#opening .op-copy .m-btn:hover .m-btn__disc svg,
+[dir="rtl"] .m-btn:hover .m-btn__disc svg {
+  transform: translateX(-4px);
+}
+
+[dir="ltr"] #opening .op-copy .m-btn:hover .m-btn__disc svg {
+  transform: translateX(4px);
+}
+
+.m-round:hover,
+.m-round:focus-visible {
+  background: var(--color-3);
+  color: var(--color-5);
+}
+
+.m-round:hover svg {
+  animation: m-round-cross 0.55s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.m-link:hover,
+.m-link-3:hover {
+  background-size: 100% 100%;
+}
+
+.m-link-2:hover {
+  color: var(--color-5) !important;
+}
+
+.m-link-2:hover::before {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
 }

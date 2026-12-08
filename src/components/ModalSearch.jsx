@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { BookOpen01, Clock, HelpCircle, Grid01 } from '@untitledui/icons';
 import Transition from '../utils/Transition';
@@ -116,7 +117,7 @@ function ModalSearch({
     setModalOpen(false);
   };
 
-  return (
+  return createPortal(
     <>
       {/* Modal backdrop */}
       <Transition
@@ -164,7 +165,8 @@ function ModalSearch({
           )}
         </div>
       </Transition>
-    </>
+    </>,
+    document.body
   );
 }
 
