@@ -9,7 +9,7 @@
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: local('DanaVF'), local('DanaVF Regular'), local('DanaVF DemiBold'), local('Dana');
+  src: local('DanaVF'), local('DanaVF Regular'), local('DanaVF DemiBold'), local('Dana'), url('/fonts/DanaVF.ttf') format('truetype');
 }
 
 html,
