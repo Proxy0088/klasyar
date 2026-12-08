@@ -298,16 +298,18 @@ export function Particles({
 
   const where = (e: React.PointerEvent) => {
     const r = e.currentTarget.getBoundingClientRect();
-    const k = r.width / W;
-    return { x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k };
+    return {
+      x: ((e.clientX - r.left) / Math.max(r.width, 1)) * W,
+      y: ((e.clientY - r.top) / Math.max(r.height, 1)) * H,
+    };
   };
 
   return (
-    <div className={`ptc ${className}`}>
+    <div className={`ptc w-full max-w-[680px] ${className}`}>
       <canvas
         ref={cv}
-        className="ptc-canvas"
-        style={{ width: W, height: H }}
+        className="ptc-canvas w-full h-auto block"
+        style={{ maxWidth: W, aspectRatio: `${W} / ${H}` }}
         role="img"
         aria-label="A shape made of dots. Move over it; press to change the shape."
         onPointerMove={(e) => {

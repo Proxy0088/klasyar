@@ -174,13 +174,13 @@ function StudentAIChat() {
       {/* Main Centered Area */}
       <main className="relative z-10 grow flex flex-col items-center justify-center px-4 pt-20 pb-10">
         {(!activeChat || activeChat.messages.length === 0) && (
-          <div className="relative z-0 flex items-end justify-center w-full max-w-[680px] h-[230px] -mb-12 overflow-hidden">
-            <div className="ai-klasyar-wordmark">
+          <div className="relative z-0 flex items-end justify-center w-full max-w-[680px] aspect-[680/230] max-h-[230px] -mb-6 sm:-mb-10 md:-mb-12 overflow-hidden">
+            <div className="ai-klasyar-wordmark w-full">
               <Particles text="کلاس‌یار" reach={52} force={26} grain="Fine" />
             </div>
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-24 backdrop-blur-[4px] ai-klasyar-blur-bottom"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-[42%] max-h-24 backdrop-blur-[4px] ai-klasyar-blur-bottom"
             />
           </div>
         )}

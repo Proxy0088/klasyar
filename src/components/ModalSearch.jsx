@@ -14,20 +14,29 @@ function ModalSearch({
   const modalContent = useRef(null);
   const navigate = useNavigate();
 
-  // Close on click outside
+  // Close on click outside (ignore nodes detached during inner button clicks like removing a category tag)
   useEffect(() => {
-    const clickHandler = ({ target }) => {
-      if (!modalOpen || !modalContent.current || modalContent.current.contains(target)) return;
+    const clickHandler = (e) => {
+      const target = e.target;
+      if (
+        !modalOpen ||
+        !modalContent.current ||
+        !target ||
+        !target.isConnected ||
+        modalContent.current.contains(target)
+      ) {
+        return;
+      }
       setModalOpen(false);
     };
     document.addEventListener('click', clickHandler);
     return () => document.removeEventListener('click', clickHandler);
   }, [modalOpen, setModalOpen]);
 
-  // Close on Escape
+  // Close on Escape (only if GlassSearch didn't already consume Escape to clear a tag or query)
   useEffect(() => {
-    const keyHandler = ({ key }) => {
-      if (!modalOpen || key !== 'Escape') return;
+    const keyHandler = (e) => {
+      if (!modalOpen || e.key !== 'Escape' || e.defaultPrevented) return;
       setModalOpen(false);
     };
     document.addEventListener('keydown', keyHandler);

@@ -405,11 +405,8 @@ export function GlassSearch({
       // Asked for before the glass is told: on the next frame this runs first, and the glass
       // then draws the height it has just been given.
       if (moving) raf = requestAnimationFrame(tick)
-      // What cuts the results stays a frame behind the host, so they never show past the glass
-      // on a frame the glass is late for.
-      inside.style.height = el.style.height
-      // A swing past the shut field is held just short of it: the field never thins to a line.
-      el.style.height = `${Math.max(HEIGHT * 0.85, spring.x).toFixed(2)}px`
+      const nextHeight = `${Math.max(HEIGHT * 0.85, spring.x).toFixed(2)}px`
+      el.style.height = inside.style.height = nextHeight
       el.dispatchEvent(new Event('glass-measure'))
       if (!moving) land()
     }
@@ -522,7 +519,13 @@ export function GlassSearch({
                 aria-label={`حذف دسته‌بندی ${chosen.label}`}
                 title="حذف دسته‌بندی"
                 aria-pressed="true"
-                onClick={() => {
+                onMouseDown={(e) => {
+                  e.preventDefault()
+                  e.stopPropagation()
+                }}
+                onClick={(e) => {
+                  e.stopPropagation()
+                  e.nativeEvent.stopImmediatePropagation()
                   pick(null)
                   host.current?.querySelector('input')?.focus()
                 }}
@@ -581,8 +584,10 @@ export function GlassSearch({
               </span>
             )}
           </div>
-          <div ref={body}>
-            {(open || leaving) && <div aria-hidden className="mx-4 h-px bg-current/10" />}
+          <div
+            ref={body}
+            className={`transition-opacity duration-150 ease-out ${open && !melting ? 'opacity-100' : 'opacity-0'}`}
+          >
             {(open || leaving) && shown.chips.length > 1 && (
               <div className="flex gap-1.5 overflow-x-auto px-3 pt-2.5 [scrollbar-width:none]">
                 {shown.chips.map((l) => (
@@ -592,7 +597,11 @@ export function GlassSearch({
                     data-glass-pick=""
                     aria-pressed="false"
                     tabIndex={open ? 0 : -1}
-                    onClick={() => pick(l.value)}
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      e.nativeEvent.stopImmediatePropagation()
+                      pick(l.value)
+                    }}
                     className="inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-current/10 pr-2.5 pl-2 text-[13px] font-medium whitespace-nowrap outline-none select-none hover:bg-current/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF] [&_svg]:size-3.5 [&_svg]:shrink-0"
                   >
                     {l.icon}
@@ -637,7 +646,11 @@ export function GlassSearch({
             aria-pressed="false"
             aria-hidden={!apart || undefined}
             tabIndex={apart ? 0 : -1}
-            onClick={() => pick(l.value)}
+            onClick={(e) => {
+              e.stopPropagation()
+              e.nativeEvent.stopImmediatePropagation()
+              pick(l.value)
+            }}
             style={{ right: (droplets.length - 1 - i) * (HEIGHT + GAP), translate: 'var(--glass-drop-x, 0px) 0', scale: 'var(--glass-drop-size, 1)' }}
             // Without the glass nothing tells the button where it is: it is simply shown or not.
             className={`absolute top-0 grid size-12 cursor-pointer place-items-center rounded-full outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF] [&_svg]:size-5 ${apart ? '' : 'pointer-events-none [[data-glass-host]:not([data-glass-ready])_&]:opacity-0'}`}

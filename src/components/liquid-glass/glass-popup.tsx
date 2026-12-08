@@ -1210,6 +1210,7 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
         const s = shape()
         if (!s) return null
         carry(s)
+        if (host?.hasAttribute('data-glass-ghost')) return null
         if (s.onPanel || (s.grow && s.parted && panelDrawn)) return null
         const { a } = s
         // A morphing control is thrown up when its surface comes back (or goes out, thrown the other way): its canvas leaves room for the furthest that throw can go.
@@ -1426,11 +1427,14 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
         const carried = morphs ? way * MORPH.drop : 0
         const T = Math.floor(Math.min(a.top, c.top) - PAD - Math.max(carried, 0))
         const box = { L, T, W: Math.ceil(Math.max(a.right, c.right) + PAD - L), H: Math.ceil(Math.max(a.bottom, c.bottom) + PAD_BOTTOM + Math.max(-carried, 0) - T) }
+        const ghost = !!host?.hasAttribute('data-glass-ghost')
+        const ghostAlpha = ghost ? smooth(0, 0.28, s.t) : 1
         // Everything but the trigger's box, which its own canvas draws beneath the label.
         const x0 = s.seam.left - L
         const y0 = s.seam.top - T
-        // (A morphing surface lies over the control and draws it too: nothing is cut out.)
-        write(canvas, 'clip-path', s.parted || s.morph ? '' : `path(evenodd,"M0 0H${box.W}V${box.H}H0Z M${x0} ${y0}H${s.seam.right - L}V${s.seam.bottom - T}H${x0}Z")`)
+        // (A morphing surface or ghost anchor draws the whole glass on this canvas: nothing is cut out.)
+        write(canvas, 'clip-path', s.parted || s.morph || ghost ? '' : `path(evenodd,"M0 0H${box.W}V${box.H}H0Z M${x0} ${y0}H${s.seam.right - L}V${s.seam.bottom - T}H${x0}Z")`)
+        write(canvas, 'opacity', ghost ? ghostAlpha.toFixed(3) : '')
         // The surface's drop shadow is CSS, the card's own from the start: it follows the surface
         // as it swells out of the control.
         if (cardShadow && s.blob) {
@@ -1442,7 +1446,7 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
             `${(by - s.blob.hy - c.top - s.edge.top).toFixed(1)}px ${(c.right - bx - s.blob.hx - s.edge.left).toFixed(1)}px ${(c.bottom - by - s.blob.hy - s.edge.top).toFixed(1)}px ${(bx - s.blob.hx - c.left - s.edge.left).toFixed(1)}px`,
           )
           write(cardShadow, 'border-radius', `${s.blob.r.toFixed(1)}px`)
-          write(cardShadow, 'opacity', s.out.toFixed(3))
+          write(cardShadow, 'opacity', (s.out * ghostAlpha).toFixed(3))
         }
         // Parted, this canvas (above the control) draws the card alone: a control thrown past its
         // own box by the jolt must not show up here, on top of its glass.
